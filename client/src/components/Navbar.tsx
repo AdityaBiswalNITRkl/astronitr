@@ -17,6 +17,13 @@ const NAV_ITEMS = [
   { label: 'Contact', href: '/contact' },
 ];
 
+const solid: React.CSSProperties = { background: '#f8fafc', color: '#050711' };
+const ghost: React.CSSProperties = {
+  border: '1px solid rgba(255,255,255,0.14)',
+  color: '#f8fafc',
+  background: 'transparent',
+};
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -26,6 +33,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -34,71 +42,49 @@ export default function Navbar() {
     setMenuOpen(false);
   }, [pathname]);
 
-  const activeIndex = NAV_ITEMS.findIndex(
-    (i) => i.href === '/' ? pathname === '/' : pathname.startsWith(i.href)
-  );
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+  const activeIndex = NAV_ITEMS.findIndex((i) => isActive(i.href));
+  const filled = scrolled || menuOpen;
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
-        background: scrolled || menuOpen ? 'rgba(5, 8, 22, 0.75)' : 'transparent',
-        backdropFilter: scrolled || menuOpen ? 'blur(20px) saturate(180%)' : 'none',
-        WebkitBackdropFilter: scrolled || menuOpen ? 'blur(20px) saturate(180%)' : 'none',
-        borderBottom: scrolled || menuOpen ? '1px solid rgba(0,240,255,0.08)' : '1px solid transparent',
-        boxShadow: scrolled || menuOpen ? '0 4px 40px rgba(0,0,0,0.4)' : 'none',
+        background: filled ? 'rgba(5,7,17,0.72)' : 'transparent',
+        backdropFilter: filled ? 'blur(16px) saturate(140%)' : 'none',
+        WebkitBackdropFilter: filled ? 'blur(16px) saturate(140%)' : 'none',
+        borderBottom: filled ? '1px solid rgba(255,255,255,0.07)' : '1px solid transparent',
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
-        
-        <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
-          <div className="relative w-9 h-9 transition-transform duration-300 group-hover:scale-110">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-3 flex-shrink-0">
+          <div className="relative w-7 h-7">
             <Image
               src="/logo.png"
               alt="ASTRONITR Logo"
               fill
-              sizes="36px"
+              sizes="28px"
               className="object-contain"
-              style={{ filter: 'brightness(0) invert(1)' }}
+              style={{ filter: 'brightness(0) invert(1)', opacity: 0.92 }}
               priority
             />
           </div>
-          <span
-            className="font-bold text-base tracking-[0.15em] uppercase hidden sm:block"
-            style={{
-              color: '#e2e8f0',
-              textShadow: '0 0 20px rgba(0,240,255,0.3)',
-            }}
-          >
-            ASTRONITR
+          <span className="text-[13px] font-semibold tracking-[0.22em] uppercase hidden sm:block" style={{ color: '#f8fafc' }}>
+            AstroNITR
           </span>
         </Link>
 
-        
         <div className="hidden md:flex items-center">
-          <GooeyNav
-            items={NAV_ITEMS}
-            particleCount={12}
-            particleDistances={[80, 8]}
-            particleR={80}
-            initialActiveIndex={activeIndex >= 0 ? activeIndex : 0}
-            animationTime={500}
-            timeVariance={250}
-            colors={[1, 2, 3, 1, 2, 3, 1, 2]}
-          />
+          <GooeyNav items={NAV_ITEMS} activeIndex={activeIndex} />
         </div>
 
-        
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-2">
           {user ? (
             <>
               <Link
                 href="/dashboard"
-                className="text-xs font-semibold tracking-[0.15em] uppercase rounded-full px-4 py-2 transition-all duration-300 hover:scale-105"
-                style={{
-                  background: 'linear-gradient(90deg, #00f0ff, #a200ff)',
-                  color: '#050816',
-                }}
+                className="text-[13px] font-medium rounded-full px-4 py-2 transition-opacity hover:opacity-85"
+                style={solid}
               >
                 Dashboard
               </Link>
@@ -107,12 +93,8 @@ export default function Navbar() {
                   logout();
                   router.push('/');
                 }}
-                className="text-xs font-semibold tracking-[0.15em] uppercase rounded-full px-4 py-2 transition-colors"
-                style={{
-                  border: '1px solid rgba(0,240,255,0.35)',
-                  color: '#00f0ff',
-                  background: 'rgba(0,240,255,0.06)',
-                }}
+                className="text-[13px] font-medium rounded-full px-4 py-2 transition-colors hover:bg-white/5"
+                style={ghost}
               >
                 Logout
               </button>
@@ -120,61 +102,49 @@ export default function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="text-xs font-semibold tracking-[0.15em] uppercase rounded-full px-5 py-2 transition-all duration-300 hover:scale-105"
-              style={{
-                border: '1px solid rgba(0,240,255,0.35)',
-                color: '#00f0ff',
-                background: 'rgba(0,240,255,0.06)',
-                textShadow: '0 0 12px rgba(0,240,255,0.5)',
-              }}
+              className="text-[13px] font-medium rounded-full px-5 py-2 transition-opacity hover:opacity-85"
+              style={solid}
             >
               Join / Login
             </Link>
           )}
         </div>
 
-        
         <button
-          className="md:hidden p-2 rounded-lg transition-colors duration-200"
-          style={{ color: '#e2e8f0', background: 'rgba(0,240,255,0.06)' }}
+          className="md:hidden p-2 rounded-lg transition-colors hover:bg-white/5"
+          style={{ color: '#f8fafc' }}
           aria-label="Toggle menu"
           onClick={() => setMenuOpen((v) => !v)}
         >
-          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
             {menuOpen ? (
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 7h16M4 12h16M4 17h16" />
             )}
           </svg>
         </button>
       </div>
 
-      
       {menuOpen && (
-        <nav className="md:hidden px-6 pb-6 pt-2 flex flex-col gap-1">
+        <nav className="md:hidden px-6 pb-6 pt-2 flex flex-col">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="py-3 text-sm font-semibold tracking-[0.2em] uppercase rounded-lg px-3"
+              className="py-3 text-base"
               style={{
-                color: pathname === item.href ? '#00f0ff' : '#e2e8f0',
-                background:
-                  pathname === item.href ? 'rgba(0,240,255,0.08)' : 'transparent',
+                color: isActive(item.href) ? '#f8fafc' : '#94a3b8',
+                borderBottom: '1px solid rgba(255,255,255,0.06)',
               }}
             >
               {item.label}
             </Link>
           ))}
-          <div className="mt-4 flex gap-3">
+          <div className="mt-5 flex gap-3">
             {user ? (
               <>
-                <Link
-                  href="/dashboard"
-                  className="flex-1 text-center text-xs font-semibold tracking-[0.15em] uppercase rounded-full px-4 py-3"
-                  style={{ background: 'linear-gradient(90deg, #00f0ff, #a200ff)', color: '#050816' }}
-                >
+                <Link href="/dashboard" className="flex-1 text-center text-sm font-medium rounded-full px-4 py-3" style={solid}>
                   Dashboard
                 </Link>
                 <button
@@ -182,18 +152,14 @@ export default function Navbar() {
                     logout();
                     router.push('/');
                   }}
-                  className="flex-1 text-xs font-semibold tracking-[0.15em] uppercase rounded-full px-4 py-3"
-                  style={{ border: '1px solid rgba(0,240,255,0.35)', color: '#00f0ff' }}
+                  className="flex-1 text-sm font-medium rounded-full px-4 py-3"
+                  style={ghost}
                 >
                   Logout
                 </button>
               </>
             ) : (
-              <Link
-                href="/login"
-                className="flex-1 text-center text-xs font-semibold tracking-[0.15em] uppercase rounded-full px-4 py-3"
-                style={{ background: 'linear-gradient(90deg, #00f0ff, #a200ff)', color: '#050816' }}
-              >
+              <Link href="/login" className="flex-1 text-center text-sm font-medium rounded-full px-4 py-3" style={solid}>
                 Join / Login
               </Link>
             )}

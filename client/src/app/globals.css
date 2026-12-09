@@ -1,25 +1,34 @@
 @import "tailwindcss";
 
-
+/* Minimal palette: warm ink background, off-white text, ONE amber accent.
+   Old token names are kept (remapped) so existing classes like
+   text-neon-cyan automatically pick up the new look. */
 @theme {
-  --color-space-black:    #050816;
-  --color-cosmic-blue:    #1d1b31;
-  --color-neon-cyan:      #00f0ff;
-  --color-purple-nebula:  #a200ff;
-  --color-blue-accent:    #1d6fff;
-  --color-soft-white:     #e2e8f0;
+  --color-ink:            #050711;
+  --color-surface:        #0b1020;
+  --color-line:           rgba(255, 255, 255, 0.08);
+  --color-fg:             #f8fafc;
+  --color-muted:          #94a3b8;
+  --color-accent:         #38bdf8;
 
-  --color-background: var(--color-space-black);
-  --color-foreground: var(--color-soft-white);
+  /* legacy aliases -> new palette */
+  --color-space-black:    var(--color-ink);
+  --color-cosmic-blue:    var(--color-surface);
+  --color-neon-cyan:      #38bdf8;
+  --color-purple-nebula:  #8b5cf6;
+  --color-blue-accent:    #38bdf8;
+  --color-soft-white:     var(--color-fg);
 
-  --font-display: var(--font-orbitron);
-  --font-sans:    var(--font-inter);
+  --color-background: var(--color-ink);
+  --color-foreground: var(--color-fg);
+
+  --font-display: var(--font-instrument), Georgia, serif;
+  --font-sans:    var(--font-inter), system-ui, sans-serif;
 }
 
-
 :root {
-  --background: #050816;
-  --foreground: #e2e8f0;
+  --background: #050711;
+  --foreground: #f8fafc;
 }
 
 *,
@@ -39,26 +48,32 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
+/* Instrument Serif only ships a regular weight: stop fake-bold */
+.font-display {
+  font-weight: 400 !important;
+  letter-spacing: -0.015em;
+}
 
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #050816;
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--background); }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #00f0ff, #a200ff);
+  background: rgba(255, 255, 255, 0.18);
   border-radius: 99px;
 }
-
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
 
 ::selection {
-  background: rgba(0, 240, 255, 0.25);
+  background: rgba(56,189,248,0.3);
   color: #ffffff;
 }
 
+:focus-visible {
+  outline: 2px solid rgba(56,189,248, 0.7);
+  outline-offset: 3px;
+}
 
 spline-viewer::part(watermark) {
   display: none !important;

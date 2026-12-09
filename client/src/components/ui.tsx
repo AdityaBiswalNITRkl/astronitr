@@ -3,27 +3,22 @@
 import type { CSSProperties, ReactNode } from 'react';
 
 export const neonButton = (primary = true): CSSProperties => ({
-  background: primary
-    ? 'linear-gradient(90deg, #00f0ff, #a200ff)'
-    : 'rgba(0, 240, 255, 0.08)',
-  border: primary ? 'none' : '1px solid rgba(0,240,255,0.35)',
-  color: primary ? '#050816' : '#00f0ff',
-  fontWeight: 600,
-  letterSpacing: '0.05em',
+  background: primary ? '#f8fafc' : 'transparent',
+  border: primary ? '1px solid transparent' : '1px solid rgba(255,255,255,0.14)',
+  color: primary ? '#050711' : '#f8fafc',
+  fontWeight: 500,
+  letterSpacing: '0.01em',
 });
 
 export function Spinner({ label }: { label?: string }) {
   return (
     <div className="flex flex-col items-center justify-center gap-4 py-20">
       <div
-        className="w-10 h-10 rounded-full animate-spin"
-        style={{
-          border: '3px solid rgba(0,240,255,0.15)',
-          borderTopColor: '#00f0ff',
-        }}
+        className="w-8 h-8 rounded-full animate-spin"
+        style={{ border: '2px solid rgba(255,255,255,0.1)', borderTopColor: '#38bdf8' }}
       />
       {label && (
-        <p className="text-sm tracking-[0.2em] uppercase" style={{ color: 'rgba(226,232,240,0.5)' }}>
+        <p className="text-xs tracking-[0.25em] uppercase" style={{ color: '#94a3b8' }}>
           {label}
         </p>
       )}
@@ -31,54 +26,30 @@ export function Spinner({ label }: { label?: string }) {
   );
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-}: {
-  eyebrow: string;
-  title: string;
-}) {
+export function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
-    <div className="text-center mb-12">
-      <p
-        className="text-xs font-semibold tracking-[0.35em] uppercase mb-3"
-        style={{ color: '#00f0ff', textShadow: '0 0 18px rgba(0,240,255,0.6)' }}
-      >
+    <div className="text-center mb-14">
+      <p className="text-xs font-medium tracking-[0.3em] uppercase mb-4" style={{ color: '#38bdf8' }}>
         {eyebrow}
       </p>
-      <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold">
-        <span
-          style={{
-            background: 'linear-gradient(90deg, #00f0ff, #a200ff)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-          }}
-        >
-          {title}
-        </span>
+      <h2 className="font-display text-4xl sm:text-5xl md:text-6xl" style={{ color: '#f8fafc' }}>
+        {title}
       </h2>
-      <div
-        className="mx-auto mt-5 h-px w-40"
-        style={{
-          background:
-            'linear-gradient(90deg, transparent, rgba(0,240,255,0.7), rgba(162,0,255,0.7), transparent)',
-        }}
-      />
     </div>
   );
 }
 
 export const glassCard: CSSProperties = {
-  background: 'rgba(13, 17, 38, 0.55)',
-  border: '1px solid rgba(0, 240, 255, 0.12)',
-  backdropFilter: 'blur(12px)',
+  background: 'rgba(255, 255, 255, 0.025)',
+  border: '1px solid rgba(255, 255, 255, 0.08)',
+  backdropFilter: 'blur(10px)',
   borderRadius: '1rem',
 };
 
 export const inputStyle: CSSProperties = {
-  background: 'rgba(5, 8, 22, 0.6)',
-  border: '1px solid rgba(0, 240, 255, 0.2)',
-  color: '#e2e8f0',
+  background: 'rgba(255, 255, 255, 0.03)',
+  border: '1px solid rgba(255, 255, 255, 0.12)',
+  color: '#f8fafc',
 };
 
 export function Alert({ kind, children }: { kind: 'error' | 'success'; children: ReactNode }) {
@@ -86,9 +57,9 @@ export function Alert({ kind, children }: { kind: 'error' | 'success'; children:
     <div
       className="rounded-lg px-4 py-3 text-sm"
       style={{
-        border: `1px solid ${kind === 'error' ? 'rgba(255,80,80,0.4)' : 'rgba(0,240,255,0.4)'}`,
-        background: kind === 'error' ? 'rgba(255,60,60,0.08)' : 'rgba(0,240,255,0.06)',
-        color: kind === 'error' ? '#ff9c9c' : '#9beaff',
+        border: `1px solid ${kind === 'error' ? 'rgba(255,110,110,0.35)' : 'rgba(56,189,248,0.35)'}`,
+        background: kind === 'error' ? 'rgba(255,90,90,0.07)' : 'rgba(56,189,248,0.07)',
+        color: kind === 'error' ? '#ffa8a8' : '#f0d3a0',
       }}
     >
       {children}
@@ -98,11 +69,8 @@ export function Alert({ kind, children }: { kind: 'error' | 'success'; children:
 
 export function EmptyState({ message }: { message: string }) {
   return (
-    <div
-      className="text-center py-16 rounded-2xl"
-      style={{ ...glassCard, borderStyle: 'dashed' }}
-    >
-      <p className="tracking-[0.25em] uppercase text-sm" style={{ color: 'rgba(226,232,240,0.45)' }}>
+    <div className="text-center py-16 rounded-2xl" style={{ ...glassCard, borderStyle: 'dashed' }}>
+      <p className="tracking-[0.2em] uppercase text-xs" style={{ color: '#94a3b8' }}>
         {message}
       </p>
     </div>
@@ -112,11 +80,11 @@ export function EmptyState({ message }: { message: string }) {
 export function Tag({ children }: { children: ReactNode }) {
   return (
     <span
-      className="inline-block text-[11px] font-semibold tracking-[0.12em] uppercase rounded-full px-3 py-1"
+      className="inline-block text-[11px] font-medium tracking-[0.1em] uppercase rounded-full px-3 py-1"
       style={{
-        border: '1px solid rgba(162,0,255,0.45)',
-        color: '#c98cff',
-        background: 'rgba(162,0,255,0.08)',
+        border: '1px solid rgba(255,255,255,0.12)',
+        color: '#94a3b8',
+        background: 'rgba(255,255,255,0.03)',
       }}
     >
       {children}

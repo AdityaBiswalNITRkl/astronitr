@@ -12,23 +12,12 @@ export default function PageShell({ children }: { children: ReactNode }) {
 
 export function PageTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
-    <div className="text-center mb-12">
-      <p
-        className="text-xs font-semibold tracking-[0.35em] uppercase mb-3"
-        style={{ color: '#00f0ff', textShadow: '0 0 18px rgba(0,240,255,0.6)' }}
-      >
+    <div className="text-center mb-14">
+      <p className="text-xs font-medium tracking-[0.3em] uppercase mb-4" style={{ color: '#38bdf8' }}>
         {eyebrow}
       </p>
-      <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold">
-        <span
-          style={{
-            background: 'linear-gradient(90deg, #00f0ff, #a200ff)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-          }}
-        >
-          {title}
-        </span>
+      <h1 className="font-display text-5xl sm:text-6xl" style={{ color: '#f8fafc' }}>
+        {title}
       </h1>
     </div>
   );
